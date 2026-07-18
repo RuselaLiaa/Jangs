@@ -1,0 +1,1446 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kenali buah-buahan, vitamin dan manfaatnya untuk pemakanan harian yang lebih seimbang." />
+  <meta name="theme-color" content="#f5fff5" />
+  <title>Buah & Vitamin | Panduan Pemakanan Sihat</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green-950: #12372a;
+      --green-800: #1b5e45;
+      --green-600: #2f8f64;
+      --green-100: #dcf5e6;
+      --lime: #c9f65b;
+      --yellow: #ffd95a;
+      --orange: #ff8f4c;
+      --pink: #ff7fa2;
+      --cream: #fffaf0;
+      --white: #ffffff;
+      --text: #19342a;
+      --muted: #61766d;
+      --line: rgba(25, 52, 42, 0.10);
+      --shadow: 0 20px 55px rgba(23, 79, 55, 0.12);
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 7% 2%, rgba(201, 246, 91, 0.26), transparent 28%),
+        radial-gradient(circle at 96% 14%, rgba(255, 143, 76, 0.18), transparent 22%),
+        #f8fff9;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 14px 0;
+      background: rgba(248, 255, 249, 0.78);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(25, 52, 42, 0.06);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-size: 1.12rem;
+    }
+
+    .brand-mark {
+      width: 42px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--green-950);
+      color: var(--lime);
+      box-shadow: 0 10px 25px rgba(18, 55, 42, 0.22);
+      font-size: 1.25rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--green-800);
+    }
+
+    .nav-pill {
+      padding: 10px 17px;
+      border-radius: 999px;
+      background: var(--green-950);
+      color: var(--white) !important;
+    }
+
+    .hero {
+      padding: 76px 0 58px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 52px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(201, 246, 91, 0.45);
+      color: var(--green-800);
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", serif;
+      line-height: 1.08;
+    }
+
+    h1 {
+      margin-top: 22px;
+      font-size: clamp(3.25rem, 7vw, 6.5rem);
+      letter-spacing: -0.055em;
+      max-width: 760px;
+    }
+
+    .hero-highlight {
+      color: var(--green-600);
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .hero-highlight::after {
+      content: "";
+      position: absolute;
+      left: 2%;
+      right: 2%;
+      bottom: 2px;
+      height: 13px;
+      z-index: -1;
+      border-radius: 999px;
+      background: var(--yellow);
+      transform: rotate(-1.5deg);
+    }
+
+    .hero-copy {
+      margin-top: 25px;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: 16px;
+      font-weight: 800;
+      transition: 0.25s ease;
+    }
+
+    .button-primary {
+      background: var(--green-950);
+      color: var(--white);
+      box-shadow: 0 16px 30px rgba(18, 55, 42, 0.2);
+    }
+
+    .button-primary:hover {
+      transform: translateY(-3px);
+    }
+
+    .button-soft {
+      background: var(--white);
+      border: 1px solid var(--line);
+    }
+
+    .button-soft:hover {
+      background: var(--green-100);
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 575px;
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 28px 0 0 42px;
+      border-radius: 42% 42% 30px 30px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: linear-gradient(145deg, var(--green-100), #fff1c4);
+    }
+
+    .hero-photo img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 39, 27, 0.26), transparent 48%);
+    }
+
+    .floating-card {
+      position: absolute;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 15px 17px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 19px;
+      box-shadow: 0 18px 40px rgba(28, 76, 54, 0.16);
+    }
+
+    .floating-card strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .floating-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .floating-icon {
+      width: 42px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--green-100);
+      font-size: 1.3rem;
+    }
+
+    .card-a {
+      top: 4px;
+      left: 0;
+    }
+
+    .card-b {
+      right: -18px;
+      bottom: 48px;
+    }
+
+    .decor-circle {
+      position: absolute;
+      border-radius: 50%;
+      z-index: -1;
+    }
+
+    .decor-one {
+      width: 130px;
+      height: 130px;
+      background: var(--lime);
+      top: -10px;
+      right: -30px;
+    }
+
+    .decor-two {
+      width: 88px;
+      height: 88px;
+      background: var(--pink);
+      bottom: 5px;
+      left: 12px;
+    }
+
+    .stats {
+      padding: 12px 0 70px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background: var(--green-950);
+      color: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .stat {
+      padding: 18px 22px;
+      border-right: 1px solid rgba(255,255,255,0.13);
+    }
+
+    .stat:last-child {
+      border-right: 0;
+    }
+
+    .stat strong {
+      display: block;
+      font-family: "Playfair Display", serif;
+      font-size: 2rem;
+      color: var(--lime);
+    }
+
+    .stat span {
+      color: rgba(255,255,255,0.72);
+      font-size: 0.92rem;
+    }
+
+    section {
+      padding: 82px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 28px;
+      margin-bottom: 34px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.35rem, 5vw, 4.3rem);
+      letter-spacing: -0.04em;
+      max-width: 690px;
+    }
+
+    .section-head p {
+      max-width: 450px;
+      color: var(--muted);
+    }
+
+    .fruit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .fruit-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 40px rgba(28, 76, 54, 0.08);
+      transition: 0.25s ease;
+    }
+
+    .fruit-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow);
+    }
+
+    .fruit-image {
+      position: relative;
+      height: 235px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ebffe3, #fff1c7);
+    }
+
+    .fruit-image img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+
+    .fruit-card:hover .fruit-image img {
+      transform: scale(1.06);
+    }
+
+    .fruit-emoji {
+      position: absolute;
+      right: 14px;
+      bottom: 8px;
+      font-size: 4rem;
+      filter: drop-shadow(0 10px 12px rgba(0,0,0,0.16));
+      z-index: 1;
+    }
+
+    .fruit-content {
+      padding: 24px;
+    }
+
+    .fruit-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .fruit-content h3 {
+      font-size: 1.75rem;
+    }
+
+    .vitamin-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--green-100);
+      color: var(--green-800);
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .fruit-content p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .benefit-list {
+      margin-top: 17px;
+      display: grid;
+      gap: 9px;
+      list-style: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .benefit-list li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .benefit-list li::before {
+      content: "✓";
+      width: 23px;
+      height: 23px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--lime);
+      color: var(--green-950);
+      font-size: 0.72rem;
+      font-weight: 900;
+      flex: 0 0 auto;
+    }
+
+    .vitamin-section {
+      background: var(--cream);
+    }
+
+    .vitamin-layout {
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 46px;
+      align-items: start;
+    }
+
+    .vitamin-intro {
+      position: sticky;
+      top: 100px;
+      padding: 36px;
+      border-radius: var(--radius-xl);
+      background: var(--green-950);
+      color: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .vitamin-intro h2 {
+      font-size: clamp(2.5rem, 5vw, 4.25rem);
+      letter-spacing: -0.04em;
+    }
+
+    .vitamin-intro p {
+      margin-top: 18px;
+      color: rgba(255,255,255,0.72);
+    }
+
+    .vitamin-note {
+      margin-top: 28px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 0.9rem;
+    }
+
+    .vitamin-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .vitamin-item {
+      display: grid;
+      grid-template-columns: 68px 1fr auto;
+      gap: 18px;
+      align-items: center;
+      padding: 22px;
+      border-radius: 22px;
+      background: var(--white);
+      border: 1px solid rgba(25, 52, 42, 0.08);
+      box-shadow: 0 12px 30px rgba(28, 76, 54, 0.07);
+    }
+
+    .vitamin-letter {
+      width: 68px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 19px;
+      font-family: "Playfair Display", serif;
+      font-size: 1.9rem;
+      font-weight: 800;
+      background: var(--green-100);
+      color: var(--green-800);
+    }
+
+    .vitamin-item:nth-child(2) .vitamin-letter {
+      background: #fff1be;
+      color: #8d6500;
+    }
+
+    .vitamin-item:nth-child(3) .vitamin-letter {
+      background: #ffe1e8;
+      color: #a83f5e;
+    }
+
+    .vitamin-item:nth-child(4) .vitamin-letter {
+      background: #e4e6ff;
+      color: #4b4f9d;
+    }
+
+    .vitamin-item h3 {
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+    }
+
+    .vitamin-item p {
+      color: var(--muted);
+      font-size: 0.91rem;
+    }
+
+    .vitamin-source {
+      max-width: 170px;
+      text-align: right;
+      color: var(--green-800);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .plate {
+      padding-top: 92px;
+    }
+
+    .plate-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: center;
+      padding: 42px;
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(201,246,91,0.33), transparent 34%),
+        var(--white);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .plate-visual {
+      position: relative;
+      min-height: 430px;
+    }
+
+    .plate-circle {
+      position: absolute;
+      inset: 8px 16px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #fff;
+      border: 25px solid #eff9ef;
+      box-shadow: 0 18px 45px rgba(28, 76, 54, 0.12);
+      font-size: 9rem;
+    }
+
+    .mini-fruit {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 72px;
+      aspect-ratio: 1;
+      border-radius: 22px;
+      background: var(--white);
+      box-shadow: 0 13px 30px rgba(28, 76, 54, 0.13);
+      font-size: 2.3rem;
+    }
+
+    .mini-1 { top: 10px; left: 12%; transform: rotate(-8deg); }
+    .mini-2 { top: 26%; right: 0; transform: rotate(7deg); }
+    .mini-3 { bottom: 7%; left: 3%; transform: rotate(5deg); }
+    .mini-4 { bottom: 1%; right: 17%; transform: rotate(-5deg); }
+
+    .plate-copy h2 {
+      font-size: clamp(2.45rem, 5vw, 4rem);
+      letter-spacing: -0.04em;
+    }
+
+    .plate-copy > p {
+      color: var(--muted);
+      margin-top: 18px;
+    }
+
+    .steps {
+      display: grid;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--green-950);
+      color: var(--lime);
+      font-weight: 900;
+      flex: 0 0 auto;
+    }
+
+    .step strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .step span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .tip {
+      padding: 24px;
+      border-radius: 22px;
+      background: var(--white);
+      border: 1px solid var(--line);
+    }
+
+    .tip-icon {
+      width: 48px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: var(--green-100);
+      font-size: 1.35rem;
+      margin-bottom: 17px;
+    }
+
+    .tip h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .tip p {
+      color: var(--muted);
+      font-size: 0.89rem;
+    }
+
+    .faq {
+      padding-bottom: 105px;
+    }
+
+    .faq-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .faq details {
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+
+    .faq summary {
+      cursor: pointer;
+      font-weight: 800;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .faq summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq summary::after {
+      content: "+";
+      color: var(--green-600);
+      font-size: 1.35rem;
+    }
+
+    .faq details[open] summary::after {
+      content: "–";
+    }
+
+    .faq details p {
+      margin-top: 13px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    footer {
+      padding: 36px 0 45px;
+      background: var(--green-950);
+      color: rgba(255,255,255,0.78);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .footer-brand {
+      color: var(--white);
+      font-weight: 800;
+    }
+
+    .footer-note {
+      max-width: 700px;
+      font-size: 0.82rem;
+      text-align: right;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .nav-links a:not(.nav-pill) {
+        display: none;
+      }
+
+      .hero-grid,
+      .vitamin-layout,
+      .plate-box {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        min-height: 510px;
+        max-width: 690px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .fruit-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .vitamin-intro {
+        position: relative;
+        top: 0;
+      }
+
+      .tips-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        width: min(100% - 24px, 1160px);
+      }
+
+      .nav-pill {
+        padding: 9px 13px;
+        font-size: 0.82rem;
+      }
+
+      .hero {
+        padding-top: 48px;
+      }
+
+      h1 {
+        font-size: clamp(3rem, 16vw, 4.8rem);
+      }
+
+      .hero-visual {
+        min-height: 430px;
+      }
+
+      .hero-photo {
+        inset: 30px 0 0 0;
+        border-radius: 120px 120px 28px 28px;
+      }
+
+      .card-b {
+        right: -4px;
+        bottom: 20px;
+      }
+
+      .floating-card {
+        padding: 12px;
+      }
+
+      .stats-grid,
+      .fruit-grid,
+      .tips-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        border-right: 0;
+        border-bottom: 1px solid rgba(255,255,255,0.13);
+      }
+
+      .stat:last-child {
+        border-bottom: 0;
+      }
+
+      section {
+        padding: 62px 0;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head p {
+        margin-top: 16px;
+      }
+
+      .vitamin-item {
+        grid-template-columns: 58px 1fr;
+      }
+
+      .vitamin-letter {
+        width: 58px;
+      }
+
+      .vitamin-source {
+        grid-column: 2;
+        max-width: none;
+        text-align: left;
+      }
+
+      .plate-box {
+        padding: 25px 20px;
+      }
+
+      .plate-visual {
+        min-height: 340px;
+      }
+
+      .plate-circle {
+        font-size: 6.5rem;
+      }
+
+      .footer-row {
+        display: block;
+      }
+
+      .footer-note {
+        margin-top: 12px;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="nav-wrap">
+    <div class="container">
+      <nav aria-label="Navigasi utama">
+        <a class="brand" href="#utama">
+          <span class="brand-mark">🍃</span>
+          <span>BuahBaik</span>
+        </a>
+
+        <div class="nav-links">
+          <a href="#buah">Buah-buahan</a>
+          <a href="#vitamin">Vitamin</a>
+          <a href="#panduan">Panduan</a>
+          <a class="nav-pill" href="#tips">Tip Harian</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="utama">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">🍊 Segar • Berwarna • Berkhasiat</span>
+          <h1>
+            Lebih kenal buah,
+            lebih mudah hidup
+            <span class="hero-highlight">seimbang.</span>
+          </h1>
+          <p class="hero-copy">
+            Setiap warna buah membawa gabungan nutrien yang berbeza. Kenali vitamin,
+            manfaat umum dan cara mudah menikmati buah-buahan dalam pemakanan harian.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#buah">Terokai Buah <span>↓</span></a>
+            <a class="button button-soft" href="#vitamin">Lihat Panduan Vitamin</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <span class="decor-circle decor-one"></span>
+          <span class="decor-circle decor-two"></span>
+
+          <div class="floating-card card-a">
+            <div class="floating-icon">🌈</div>
+            <div>
+              <strong>Pilih pelbagai warna</strong>
+              <span>Untuk nutrien yang lebih pelbagai</span>
+            </div>
+          </div>
+
+          <div class="hero-photo">
+            <img
+              src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=1100&q=85"
+              alt="Hidangan pelbagai jenis buah-buahan segar"
+              onerror="this.style.display='none';"
+            />
+          </div>
+
+          <div class="floating-card card-b">
+            <div class="floating-icon">🥝</div>
+            <div>
+              <strong>Kaya serat</strong>
+              <span>Menyokong pemakanan yang seimbang</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="container">
+        <div class="stats-grid reveal">
+          <div class="stat">
+            <strong>Pelbagai</strong>
+            <span>Warna buah membawa nutrien yang berbeza.</span>
+          </div>
+          <div class="stat">
+            <strong>Segar</strong>
+            <span>Pilih buah yang masak dan simpan dengan betul.</span>
+          </div>
+          <div class="stat">
+            <strong>Seimbang</strong>
+            <span>Nikmati buah bersama makanan berkhasiat lain.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="buah">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Pilihan Harian</span>
+            <h2>Buah popular dan manfaat umumnya</h2>
+          </div>
+          <p>
+            Tiada satu buah yang mempunyai semua nutrien. Gabungkan beberapa jenis
+            mengikut warna dan musim untuk menu yang lebih menarik.
+          </p>
+        </div>
+
+        <div class="fruit-grid">
+          <article class="fruit-card reveal">
+            <div class="fruit-image">
+              <img
+                src="https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?auto=format&fit=crop&w=900&q=85"
+                alt="Buah epal merah segar"
+                onerror="this.style.display='none';"
+              />
+              <span class="fruit-emoji">🍎</span>
+            </div>
+            <div class="fruit-content">
+              <div class="fruit-topline">
+                <h3>Epal</h3>
+                <span class="vitamin-tag">Serat</span>
+              </div>
+              <p>
+                Epal mengandungi serat dan sebatian tumbuhan. Nikmati bersama kulit
+                selepas dibasuh bersih untuk tekstur dan serat tambahan.
+              </p>
+              <ul class="benefit-list">
+                <li>Membantu rasa kenyang lebih lama</li>
+                <li>Mudah dibawa sebagai snek</li>
+                <li>Sesuai dipadankan dengan yogurt</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="fruit-card reveal">
+            <div class="fruit-image">
+              <img
+                src="https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=900&q=85"
+                alt="Buah oren yang telah dipotong"
+                onerror="this.style.display='none';"
+              />
+              <span class="fruit-emoji">🍊</span>
+            </div>
+            <div class="fruit-content">
+              <div class="fruit-topline">
+                <h3>Oren</h3>
+                <span class="vitamin-tag">Vitamin C</span>
+              </div>
+              <p>
+                Oren terkenal sebagai sumber vitamin C, air dan serat. Buah penuh
+                biasanya memberi lebih serat berbanding jus yang ditapis.
+              </p>
+              <ul class="benefit-list">
+                <li>Menyokong fungsi imun normal</li>
+                <li>Membantu pembentukan kolagen</li>
+                <li>Rasa segar dan mudah dinikmati</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="fruit-card reveal">
+            <div class="fruit-image">
+              <img
+                src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=900&q=85"
+                alt="Setangkai buah pisang masak"
+                onerror="this.style.display='none';"
+              />
+              <span class="fruit-emoji">🍌</span>
+            </div>
+            <div class="fruit-content">
+              <div class="fruit-topline">
+                <h3>Pisang</h3>
+                <span class="vitamin-tag">Kalium & B6</span>
+              </div>
+              <p>
+                Pisang membekalkan karbohidrat, kalium dan vitamin B6. Ia sesuai
+                dijadikan snek ringkas sebelum atau selepas aktiviti harian.
+              </p>
+              <ul class="benefit-list">
+                <li>Sumber tenaga yang mudah</li>
+                <li>Mudah dicampur dalam oat</li>
+                <li>Tekstur lembut dan mengenyangkan</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="fruit-card reveal">
+            <div class="fruit-image">
+              <img
+                src="https://images.unsplash.com/photo-1585059895524-72359e06133a?auto=format&fit=crop&w=900&q=85"
+                alt="Buah kiwi hijau yang dipotong"
+                onerror="this.style.display='none';"
+              />
+              <span class="fruit-emoji">🥝</span>
+            </div>
+            <div class="fruit-content">
+              <div class="fruit-topline">
+                <h3>Kiwi</h3>
+                <span class="vitamin-tag">C & K</span>
+              </div>
+              <p>
+                Kiwi mempunyai rasa masam manis serta mengandungi vitamin C, vitamin K
+                dan serat dalam saiz hidangan yang kecil.
+              </p>
+              <ul class="benefit-list">
+                <li>Menyokong pengambilan vitamin C</li>
+                <li>Menambah warna pada sarapan</li>
+                <li>Sedap dimakan sejuk</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="fruit-card reveal">
+            <div class="fruit-image">
+              <img
+                src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=900&q=85"
+                alt="Buah tembikai merah yang segar"
+                onerror="this.style.display='none';"
+              />
+              <span class="fruit-emoji">🍉</span>
+            </div>
+            <div class="fruit-content">
+              <div class="fruit-topline">
+                <h3>Tembikai</h3>
+                <span class="vitamin-tag">Air & Likopena</span>
+              </div>
+              <p>
+                Tembikai mempunyai kandungan air yang tinggi dan pigmen merah semula
+                jadi seperti likopena. Sesuai dinikmati ketika cuaca panas.
+              </p>
+              <ul class="benefit-list">
+                <li>Membantu menambah pengambilan air</li>
+                <li>Snek sejuk yang menyegarkan</li>
+                <li>Mudah dikongsi bersama keluarga</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="fruit-card reveal">
+            <div class="fruit-image">
+              <img
+                src="https://images.unsplash.com/photo-1517282009859-f000ec3b26fe?auto=format&fit=crop&w=900&q=85"
+                alt="Buah beri pelbagai warna"
+                onerror="this.style.display='none';"
+              />
+              <span class="fruit-emoji">🫐</span>
+            </div>
+            <div class="fruit-content">
+              <div class="fruit-topline">
+                <h3>Buah Beri</h3>
+                <span class="vitamin-tag">Antioksidan</span>
+              </div>
+              <p>
+                Strawberi, beri biru dan raspberi mempunyai warna terang daripada
+                pigmen tumbuhan serta mengandungi vitamin dan serat.
+              </p>
+              <ul class="benefit-list">
+                <li>Sesuai untuk yogurt dan oat</li>
+                <li>Menambah rasa tanpa terlalu berat</li>
+                <li>Boleh digunakan segar atau sejuk beku</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="vitamin-section" id="vitamin">
+      <div class="container vitamin-layout">
+        <div class="vitamin-intro reveal">
+          <span class="eyebrow">Panduan Ringkas</span>
+          <h2>Kenali vitamin dalam buah</h2>
+          <p>
+            Vitamin membantu pelbagai fungsi normal badan. Keperluan setiap orang
+            boleh berbeza mengikut umur, kesihatan dan corak pemakanan.
+          </p>
+          <div class="vitamin-note">
+            <strong>Nota penting:</strong><br>
+            Buah-buahan ialah sebahagian daripada pemakanan seimbang, bukan pengganti
+            rawatan atau nasihat profesional kesihatan.
+          </div>
+        </div>
+
+        <div class="vitamin-list">
+          <article class="vitamin-item reveal">
+            <div class="vitamin-letter">C</div>
+            <div>
+              <h3>Vitamin C</h3>
+              <p>
+                Membantu fungsi imun normal, pembentukan kolagen dan penyerapan zat besi
+                daripada sumber tumbuhan.
+              </p>
+            </div>
+            <div class="vitamin-source">Oren, kiwi, betik, jambu batu</div>
+          </article>
+
+          <article class="vitamin-item reveal">
+            <div class="vitamin-letter">A</div>
+            <div>
+              <h3>Vitamin A</h3>
+              <p>
+                Menyokong penglihatan normal, kesihatan kulit dan fungsi sistem imun.
+                Sesetengah buah membekalkan beta-karotena yang boleh ditukar kepada vitamin A.
+              </p>
+            </div>
+            <div class="vitamin-source">Mangga, betik, tembikai susu</div>
+          </article>
+
+          <article class="vitamin-item reveal">
+            <div class="vitamin-letter">B</div>
+            <div>
+              <h3>Vitamin B6 & Folat</h3>
+              <p>
+                Vitamin kumpulan B terlibat dalam metabolisme tenaga, pembentukan sel
+                dan fungsi saraf yang normal.
+              </p>
+            </div>
+            <div class="vitamin-source">Pisang, avokado, oren</div>
+          </article>
+
+          <article class="vitamin-item reveal">
+            <div class="vitamin-letter">K</div>
+            <div>
+              <h3>Vitamin K</h3>
+              <p>
+                Berperanan dalam pembekuan darah normal dan turut berkaitan dengan
+                penjagaan tulang sebagai sebahagian daripada diet seimbang.
+              </p>
+            </div>
+            <div class="vitamin-source">Kiwi, prun, beri biru</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="plate" id="panduan">
+      <div class="container">
+        <div class="plate-box reveal">
+          <div class="plate-visual" aria-label="Ilustrasi pinggan buah">
+            <div class="plate-circle">🥗</div>
+            <div class="mini-fruit mini-1">🍊</div>
+            <div class="mini-fruit mini-2">🍇</div>
+            <div class="mini-fruit mini-3">🍎</div>
+            <div class="mini-fruit mini-4">🥝</div>
+          </div>
+
+          <div class="plate-copy">
+            <span class="eyebrow">Cara Mudah</span>
+            <h2>Bina tabiat makan buah tanpa rasa rumit</h2>
+            <p>
+              Mulakan dengan langkah kecil yang realistik. Buah lebih mudah dinikmati
+              apabila tersedia, telah dibasuh dan diletakkan di tempat yang mudah dilihat.
+            </p>
+
+            <div class="steps">
+              <div class="step">
+                <div class="step-num">1</div>
+                <div>
+                  <strong>Pilih 2–3 jenis setiap minggu</strong>
+                  <span>Campurkan satu buah tempatan, satu sitrus dan satu pilihan bermusim.</span>
+                </div>
+              </div>
+
+              <div class="step">
+                <div class="step-num">2</div>
+                <div>
+                  <strong>Sediakan lebih awal</strong>
+                  <span>Basuh, potong dan simpan dalam bekas bersih mengikut kesesuaian buah.</span>
+                </div>
+              </div>
+
+              <div class="step">
+                <div class="step-num">3</div>
+                <div>
+                  <strong>Gabungkan dengan makanan lain</strong>
+                  <span>Padankan buah dengan yogurt, oat, kekacang atau hidangan utama.</span>
+                </div>
+              </div>
+
+              <div class="step">
+                <div class="step-num">4</div>
+                <div>
+                  <strong>Utamakan buah penuh</strong>
+                  <span>Buah penuh biasanya mengekalkan lebih banyak serat berbanding jus ditapis.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tips">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Tip Harian</span>
+            <h2>Lebih segar, lebih mudah dinikmati</h2>
+          </div>
+          <p>
+            Penjagaan dan cara penyediaan yang ringkas boleh membantu mengekalkan
+            rasa, tekstur dan kualiti buah.
+          </p>
+        </div>
+
+        <div class="tips-grid">
+          <article class="tip reveal">
+            <div class="tip-icon">🧺</div>
+            <h3>Beli ikut keperluan</h3>
+            <p>Elakkan membeli terlalu banyak supaya buah sempat dinikmati sebelum rosak.</p>
+          </article>
+
+          <article class="tip reveal">
+            <div class="tip-icon">💧</div>
+            <h3>Basuh dengan bersih</h3>
+            <p>Bilas buah di bawah air mengalir sebelum dipotong atau dimakan.</p>
+          </article>
+
+          <article class="tip reveal">
+            <div class="tip-icon">❄️</div>
+            <h3>Simpan dengan betul</h3>
+            <p>Buah tertentu sesuai dibiarkan masak dahulu sebelum dimasukkan ke peti sejuk.</p>
+          </article>
+
+          <article class="tip reveal">
+            <div class="tip-icon">🌈</div>
+            <h3>Pelbagaikan warna</h3>
+            <p>Pilih buah merah, jingga, hijau, ungu dan putih sepanjang minggu.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <div class="container faq-wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Soalan Lazim</span>
+            <h2>Perkara yang selalu ditanya</h2>
+          </div>
+        </div>
+
+        <details class="reveal">
+          <summary>Adakah jus buah sama dengan buah penuh?</summary>
+          <p>
+            Buah penuh biasanya mempunyai lebih banyak serat dan memerlukan masa untuk
+            dikunyah. Jus boleh menjadi sebahagian daripada diet, tetapi saiz hidangan
+            dan kandungan gula tambahan perlu diberi perhatian.
+          </p>
+        </details>
+
+        <details class="reveal">
+          <summary>Adakah buah sejuk beku masih baik?</summary>
+          <p>
+            Buah sejuk beku tanpa gula tambahan boleh menjadi pilihan praktikal,
+            terutama apabila buah segar sukar diperoleh atau di luar musim.
+          </p>
+        </details>
+
+        <details class="reveal">
+          <summary>Bila masa terbaik untuk makan buah?</summary>
+          <p>
+            Buah boleh dinikmati pada bila-bila masa mengikut keselesaan dan rutin anda,
+            sama ada bersama sarapan, sebagai snek atau selepas hidangan.
+          </p>
+        </details>
+
+        <details class="reveal">
+          <summary>Adakah satu jenis buah sudah mencukupi?</summary>
+          <p>
+            Lebih baik pelbagaikan jenis dan warna kerana setiap buah mempunyai profil
+            nutrien yang berbeza. Keseimbangan keseluruhan diet tetap paling penting.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div class="footer-brand">🍃 BuahBaik</div>
+      <div class="footer-note">
+        Kandungan ini bertujuan untuk pendidikan umum sahaja dan tidak menggantikan
+        nasihat doktor, pakar diet atau profesional kesihatan.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
+'''
+
+path = Path("/mnt/data/website_buah_vitamin_bahasa_melayu.html")
+path.write_text(html, encoding="utf-8")
+print(f"Fail HTML berjaya dibuat: {path}")
